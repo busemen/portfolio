@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Семён Букуров — Геоаналитик & Веб-картограф</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a1f2e;
+            --bg-card-hover: #222a3a;
+            --border: #2a3441;
+            --border-hover: #3a4a5e;
+            --text-primary: #f0f4f8;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #10b981;
+            --accent-secondary: #06b6d4;
+            --accent-tertiary: #8b5cf6;
+            --accent-warm: #f59e0b;
+            --gradient-1: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+            --gradient-2: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            --gradient-3: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--text-primary); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stat-item { text-align: center; }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 5rem 2rem;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .about-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .about-card h3 .icon {
+            width: 32px; height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-1);
+            border-radius: 8px;
+            color: white;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-left: 2px solid var(--border);
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+            border-left: 2px solid transparent;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px; top: 0;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .timeline-date {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-company {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .timeline-desc li {
+            margin-bottom: 0.25rem;
+            list-style: none;
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .timeline-desc li::before {
+            content: '›';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .edu-item { margin-bottom: 1.5rem; }
+        .edu-item:last-child { margin-bottom: 0; }
+
+        .edu-degree {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .edu-school {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .edu-year {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-icon {
+            width: 40px; height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 1.2rem;
+        }
+
+        .skill-icon.gis { background: rgba(16, 185, 129, 0.15); color: var(--accent); }
+        .skill-icon.web { background: rgba(6, 182, 212, 0.15); color: var(--accent-secondary); }
+        .skill-icon.data { background: rgba(139, 92, 246, 0.15); color: var(--accent-tertiary); }
+        .skill-icon.dev { background: rgba(245, 158, 11, 0.15); color: var(--accent-warm); }
+
+        .skill-title { font-weight: 600; font-size: 1rem; }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.35rem 0.75rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border);
+            display: block;
+        }
+
+        .project-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .project-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image-container img {
+            transform: scale(1.05);
+        }
+
+        .project-image-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(10, 14, 23, 0.8) 100%);
+            pointer-events: none;
+        }
+
+        .project-content { padding: 1.5rem; }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .project-tag {
+            padding: 0.25rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .project-tag.llm { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
+        .project-tag.gis { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .project-tag.web { background: rgba(6, 182, 212, 0.15); color: #22d3ee; }
+        .project-tag.data { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+        .project-tag.hack { background: rgba(236, 72, 153, 0.15); color: #f472b6; }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-stats {
+            display: flex;
+            gap: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .project-stat strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: gap 0.3s;
+        }
+
+        .project-link:hover { gap: 0.7rem; }
+
+        .project-link.external::after {
+            content: '';
+            display: inline-block;
+            width: 14px; height: 14px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cline x1='10' y1='14' x2='21' y2='3'/%3E%3C/svg%3E") no-repeat center;
+            background-size: contain;
+            margin-left: 0.2rem;
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .cert-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+
+        .cert-icon {
+            width: 48px; height: 48px;
+            min-width: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .cert-icon.kartetika {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.05));
+            color: #fbbf24;
+        }
+
+        .cert-icon.sber {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.05));
+            color: #34d399;
+        }
+
+        .cert-content h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .cert-content p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .cert-date {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .cert-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            text-decoration: none;
+        }
+
+        .cert-link:hover { text-decoration: underline; }
+
+        .cert-image {
+            width: 100%;
+            border-radius: 12px;
+            margin-top: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            background: var(--bg-card-hover);
+        }
+
+        .contact-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover .contact-icon { transform: scale(1.1); }
+
+        .contact-icon.phone { background: rgba(16, 185, 129, 0.15); color: var(--accent); }
+        .contact-icon.email { background: rgba(6, 182, 212, 0.15); color: var(--accent-secondary); }
+        .contact-icon.telegram { background: rgba(139, 92, 246, 0.15); color: var(--accent-tertiary); }
+        .contact-icon.location { background: rgba(245, 158, 11, 0.15); color: var(--accent-warm); }
+
+        .contact-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .contact-info p { font-size: 0.85rem; color: var(--text-muted); }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .about-grid { grid-template-columns: 1fr; }
+            .hero-stats { grid-template-columns: 1fr; gap: 1rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 280px; justify-content: center; }
+        }
+
+        .code-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        .code-block .comment { color: var(--text-muted); }
+        .code-block .string { color: #a5d6ff; }
+        .code-block .keyword { color: #ff7b72; }
+        .code-block .func { color: #d2a8ff; }
+
+        .hackathon-winner-banner {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .hackathon-winner-banner h4 {
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .hackathon-winner-banner img {
+            max-width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">SB</div>
+            <ul class="nav-links">
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#skills">Навыки</a></li>
+                <li><a href="#projects">Проекты</a></li>
+                <li><a href="#certs">Сертификаты</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
+                Москва, Россия
+            </div>
+            <h1>
+                Семён Букуров<br>
+                <span class="gradient-text">Геоаналитик</span>
+            </h1>
+            <p class="hero-subtitle">Веб-картография · Геостатистика · Автоматизация ГИС-процессов</p>
+            <p class="hero-desc">
+                Превращаю пространственные данные в интерактивные веб-карты и аналитические решения.
+                Специализируюсь на автоматизации геопроцессов, геостатистическом анализе и создании геопорталов.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    <i data-lucide="folder-open" style="width:18px;height:18px;"></i>
+                    Смотреть проекты
+                </a>
+                <a href="mailto:semen.bukurov@yandex.ru" class="btn btn-secondary">
+                    <i data-lucide="mail" style="width:18px;height:18px;"></i>
+                    Написать мне
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Обо мне</span>
+                <h2 class="section-title">Опыт и образование</h2>
+                <p class="section-subtitle">Путь от картографа до геоаналитика, объединяющего ГИС и программирование</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card fade-in">
+                    <h3>
+                        <span class="icon"><i data-lucide="briefcase" style="width:18px;height:18px;"></i></span>
+                        Опыт работы
+                    </h3>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Январь 2025 — наст. время</div>
+                        <div class="timeline-title">Старший специалист-картограф</div>
+                        <div class="timeline-company">ВИМС (Всероссийский институт минерального сырья)</div>
+                        <div class="timeline-desc">
+                            <li>Геостатистический анализ с кригингом (pykrige)</li>
+                            <li>Автоматизация геопроцессов на geopandas, pyqgis</li>
+                            <li>Оперативные карты в ArcGIS</li>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Декабрь 2023 — Июнь 2024</div>
+                        <div class="timeline-title">Стажёр-картограф</div>
+                        <div class="timeline-company">Абсолют-гео</div>
+                        <div class="timeline-desc">
+                            <li>Базы данных в ArcCatalog</li>
+                            <li>Разработка геопортала</li>
+                            <li>Карты активов компании</li>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Сентябрь 2022 — Февраль 2023</div>
+                        <div class="timeline-title">Младший картограф</div>
+                        <div class="timeline-company">Народная карта Яндекса</div>
+                        <div class="timeline-desc">
+                            <li>Обработка пользовательских объектов</li>
+                            <li>Работа с дорожным графом</li>
+                            <li>Дешифрирование и оцифровка</li>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-card fade-in">
+                    <h3>
+                        <span class="icon"><i data-lucide="graduation-cap" style="width:18px;height:18px;"></i></span>
+                        Образование
+                    </h3>
+                    <div class="edu-item">
+                        <div class="edu-degree">Магистратура: Пространственные данные и прикладная геоаналитика</div>
+                        <div class="edu-school">Высшая школа экономики (ВШЭ)</div>
+                        <div class="edu-year">2024 — 2027</div>
+                    </div>
+                    <div class="edu-item">
+                        <div class="edu-degree">Бакалавриат: Картография и геоинформатика</div>
+                        <div class="edu-school">МИИГАиК (Московский государственный университет геодезии и картографии)</div>
+                        <div class="edu-year">2020 — 2024</div>
+                    </div>
+                    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+                        <h4 style="font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; color: var(--text-secondary);">
+                            <i data-lucide="user-check" style="width:16px;height:16px;vertical-align:middle;margin-right:0.5rem;"></i>
+                            Дополнительно
+                        </h4>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <span class="skill-tag">Военный билет</span>
+                            <span class="skill-tag">Водительские права (B)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background: var(--bg-secondary);">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Стек</span>
+                <h2 class="section-title">Технические навыки</h2>
+                <p class="section-subtitle">Инструменты и технологии, которые я использую для решения геопространственных задач</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card fade-in">
+                    <div class="skill-header">
+                        <div class="skill-icon gis"><i data-lucide="map" style="width:20px;height:20px;"></i></div>
+                        <div class="skill-title">ГИС и картография</div>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">ArcGIS</span>
+                        <span class="skill-tag">QGIS</span>
+                        <span class="skill-tag">PostGIS</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Геостатистика</span>
+                        <span class="skill-tag">Кригинг</span>
+                        <span class="skill-tag">pykrige</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <div class="skill-header">
+                        <div class="skill-icon web"><i data-lucide="globe" style="width:20px;height:20px;"></i></div>
+                        <div class="skill-title">Веб-картография</div>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MapLibre</span>
+                        <span class="skill-tag">Martin</span>
+                        <span class="skill-tag">Geoserver</span>
+                        <span class="skill-tag">Flask</span>
+                        <span class="skill-tag">API</span>
+                        <span class="skill-tag">nginx</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <div class="skill-header">
+                        <div class="skill-icon data"><i data-lucide="database" style="width:20px;height:20px;"></i></div>
+                        <div class="skill-title">Данные и аналитика</div>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">pandas</span>
+                        <span class="skill-tag">geopandas</span>
+                        <span class="skill-tag">shapely</span>
+                        <span class="skill-tag">requests</span>
+                        <span class="skill-tag">pyqgis</span>
+                    </div>
+                </div>
+                <div class="skill-card fade-in">
+                    <div class="skill-header">
+                        <div class="skill-icon dev"><i data-lucide="container" style="width:20px;height:20px;"></i></div>
+                        <div class="skill-title">DevOps и инфраструктура</div>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">nginx</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Git</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Проекты</span>
+                <h2 class="section-title">Избранные работы</h2>
+                <p class="section-subtitle">Реальные проекты, демонстрирующие мои компетенции в геоаналитике и веб-картографии</p>
+            </div>
+            <div class="projects-grid">
+                <!-- Project 1: OOPT with live preview -->
+                <div class="project-card fade-in">
+                    <a href="https://busemen.github.io/mosregllm/" target="_blank" style="text-decoration:none;color:inherit;">
+                        <div class="project-image-container">
+                            <img src="preview_oopt.png" alt="ООПТ Подмосковья — превью">
+                            <div class="project-image-overlay"></div>
+                        </div>
+                    </a>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag llm">LLM</span>
+                            <span class="project-tag gis">ГИС</span>
+                            <span class="project-tag web">Веб-карта</span>
+                        </div>
+                        <h3 class="project-title">ООПТ Подмосковья</h3>
+                        <p class="project-desc">
+                            Интерактивная веб-карта для визуализации и сопоставления границ особо охраняемых природных территорий.
+                            Вершины границ извлечены из постановлений Московской области с помощью LLM и сопоставлены с данными ГИСОГД и НСПД.
+                        </p>
+                        <!-- <div class="code-block">
+<span class="comment"># Автоматизированная обработка документов</span>
+<span class="keyword">from</span> llm <span class="keyword">import</span> extract_coordinates
+<span class="keyword">import</span> geopandas <span class="keyword">as</span> gpd
+
+<span class="comment"># 40 постановлений → 117 объектов → 101 ООПТ</span>
+<span class="comment"># Среднее время: 7.7 сек на объект</span>
+                        </div> -->
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <i data-lucide="file-text" style="width:14px;height:14px;"></i>
+                                <strong>40</strong> постановлений
+                            </div>
+                            <div class="project-stat">
+                                <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
+                                <strong>117</strong> объектов
+                            </div>
+                            <div class="project-stat">
+                                <i data-lucide="clock" style="width:14px;height:14px;"></i>
+                                <strong>&lt;16</strong> мин всего
+                            </div>
+                        </div>
+                        <a href="https://busemen.github.io/mosregllm/" target="_blank" class="project-link external">
+                            Открыть веб-карту <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2: Sber Hackathon with certificate image -->
+                <div class="project-card fade-in">
+                    <div class="project-image-container">
+                        <img src="preview_consum.jpeg" alt="Сертификат победителя хакатона СберИндекс">
+                        <div class="project-image-overlay"></div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag hack">Хакатон</span>
+                            <span class="project-tag data">Данные</span>
+                            <span class="project-tag web">Визуализация</span>
+                        </div>
+                        <h3 class="project-title">СберИндекс Data→Sense</h3>
+                        <p class="project-desc">
+                            Победа в хакатоне СберИндекс в номинации «Визуализация данных и инфографика».
+                            Команда «Адис-Абеба» создала веб-карту потребительских трат по муниципальным образованиям.
+                        </p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <i data-lucide="trophy" style="width:14px;height:14px;"></i>
+                                <strong>1-е</strong> место
+                            </div>
+                            <div class="project-stat">
+                                <i data-lucide="calendar" style="width:14px;height:14px;"></i>
+                                <strong>07.06.2025</strong>
+                            </div>
+                            <div class="project-stat">
+                                <i data-lucide="users" style="width:14px;height:14px;"></i>
+                                Команда <strong>«Адис-Абеба»</strong>
+                            </div>
+                        </div>
+                        <a href="https://vc.ru/sber/2606282" target="_blank" class="project-link external">
+                            Подробнее на VC.ru <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="certs" style="background: var(--bg-secondary);">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Обучение</span>
+                <h2 class="section-title">Сертификаты и достижения</h2>
+                <p class="section-subtitle">Профессиональное развитие и подтверждённые компетенции</p>
+            </div>
+            <div class="certs-grid">
+                <a href="https://cartetika.ru/certificates/tpost/vdabjn7921-bukurov-semyon" target="_blank" class="cert-card fade-in">
+                    <div class="cert-icon kartetika">
+                        <i data-lucide="award" style="width:24px;height:24px;"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h4>Веб-картография</h4>
+                        <p>Центр геотехнологий «Картетика»</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+                            MapLibre, PostGIS + Martin, Flask API для обработки кликов по карте
+                        </p>
+                        <div class="cert-date">Май 2025</div>
+                        <span class="cert-link">
+                            Проверить сертификат <i data-lucide="external-link" style="width:12px;height:12px;"></i>
+                        </span>
+                    </div>
+                </a>
+                <a href="https://cartetika.ru/certificates/tpost/4xai71cj11-bukurov-semyon" target="_blank" class="cert-card fade-in">
+                    <div class="cert-icon kartetika">
+                        <i data-lucide="code-2" style="width:24px;height:24px;"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h4>Python в QGIS</h4>
+                        <p>Центр геотехнологий «Картетика»</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+                            Автоматизация геопроцессов через pyqgis, разработка плагинов на PyQt
+                        </p>
+                        <div class="cert-date">Сентябрь 2025</div>
+                        <span class="cert-link">
+                            Проверить сертификат <i data-lucide="external-link" style="width:12px;height:12px;"></i>
+                        </span>
+                    </div>
+                </a>
+                <div class="cert-card fade-in" style="cursor: default;">
+                    <div class="cert-icon sber">
+                        <i data-lucide="trophy" style="width:24px;height:24px;"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h4>Победитель хакатона СберИндекс</h4>
+                        <p>Лаборатория СберИндекс</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+                            Номинация «Визуализация данных и инфографика». Команда «Адис-Абеба»
+                        </p>
+                        <div class="cert-date">07.06.2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hackathon certificate image -->
+            <div class="hackathon-winner-banner fade-in">
+                <h4><i data-lucide="trophy" style="width:20px;height:20px;vertical-align:middle;margin-right:0.5rem;"></i>Сертификат победителя хакатона СберИндекс</h4>
+                <img src="sber_certificate.png" alt="Сертификат победителя хакатона СберИндекс Data→Sense">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Связь</span>
+                <h2 class="section-title">Контакты</h2>
+                <p class="section-subtitle">Открыт для предложений о сотрудничестве и интересных проектов</p>
+            </div>
+            <div class="contact-grid">
+                <a href="tel:+79268529365" class="contact-card fade-in">
+                    <div class="contact-icon phone">
+                        <i data-lucide="phone" style="width:22px;height:22px;"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Телефон</h4>
+                        <p>+7 926 852 93 65</p>
+                    </div>
+                </a>
+                <a href="mailto:semen.bukurov@yandex.ru" class="contact-card fade-in">
+                    <div class="contact-icon email">
+                        <i data-lucide="mail" style="width:22px;height:22px;"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Email</h4>
+                        <p>semen.bukurov@yandex.ru</p>
+                    </div>
+                </a>
+                <a href="https://t.me/busemen" target="_blank" class="contact-card fade-in">
+                    <div class="contact-icon telegram">
+                        <i data-lucide="send" style="width:22px;height:22px;"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Telegram</h4>
+                        <p>@busemen</p>
+                    </div>
+                </a>
+                <div class="contact-card fade-in" style="cursor: default;">
+                    <div class="contact-icon location">
+                        <i data-lucide="map-pin" style="width:22px;height:22px;"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Локация</h4>
+                        <p>Москва, Россия</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Семён Букуров · Геоаналитик и веб-картограф</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; text-align: center;">
+          Сделано с помощью 
+          <a href="https://kimi.ai/slides" target="_blank" rel="noopener noreferrer" style="color: #007bff; text-decoration: none;">
+            Kimi Slides
+          </a>
+        </p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 20) + 's';
+            const colors = ['#10b981', '#06b6d4', '#8b5cf6'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particlesContainer.appendChild(particle);
+        }
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                nav.style.background = 'rgba(10, 14, 23, 0.95)';
+            } else {
+                nav.style.background = 'rgba(10, 14, 23, 0.8)';
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
